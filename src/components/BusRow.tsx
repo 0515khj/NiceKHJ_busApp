@@ -8,6 +8,7 @@ import {
   formatStops,
   formatTime,
   isCapacityWarn,
+  nextBus,
   trackPos,
   urgencyColor,
 } from "@/utils/busFormat";
@@ -60,6 +61,7 @@ const BusRow = ({ bus, pick }: BusRowProps) => {
   const stops = formatStops(bus.locationNo1);
   const capacity = formatCapacity(bus);
   const warn = isCapacityWarn(bus);
+  const nextMin = nextBus(bus.predictTime2);
 
   return (
     <BusRowWrap
@@ -73,15 +75,18 @@ const BusRow = ({ bus, pick }: BusRowProps) => {
           <span className="text_bus-number">{bus.routeName}</span>
           <span className="text__bus-direction">→ {pick.getOff}</span>
         </div>
-        <div className="box_bustime">
-          {typeof min === "number" && min > 1 ? (
-            <>
-              {min}
-              <span>분 후</span>
-            </>
-          ) : (
-            first
-          )}
+        <div className="box_time">
+          <div className="box_bustime">
+            {typeof min === "number" && min > 1 ? (
+              <>
+                {min}
+                <span>분 후</span>
+              </>
+            ) : (
+              first
+            )}
+          </div>
+          {nextMin && <span className="text__next">{nextMin}</span>}
         </div>
       </div>
 

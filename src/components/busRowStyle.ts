@@ -46,21 +46,32 @@ export const BusRowWrap = styled.div<{
         color: var(--sub);
       }
     }
-    .box_bustime {
+    .box_time {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
       flex-shrink: 0;
-      white-space: nowrap;
-      font-family: var(--mono);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      color: ${({ $color }) => $color};
-      span {
-        margin-left: 2px;
-        font-family: var(--font);
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--sub);
+      .text__next {
+        font-size: 14px;
+        color: #b4bcc8;
+      }
+      .box_bustime {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-family: var(--mono);
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        color: ${({ $color }) => $color};
+        span {
+          margin-left: 2px;
+          font-family: var(--font);
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--sub);
+        }
       }
     }
   }

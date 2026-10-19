@@ -9,6 +9,11 @@ export const formatTime = (min: number | "") => {
   return min <= 1 ? "곧 도착" : `${min}`;
 };
 
+export const nextBus = (min: number | "") => {
+  if (min === "") return null;
+  return min <= 1 ? "다음 곧 도착" : `다음 ${min}분 후`;
+};
+
 //몇 정거장 전
 export const formatStops = (n: number | "") =>
   n === "" ? "" : `${n}정거장 전`;

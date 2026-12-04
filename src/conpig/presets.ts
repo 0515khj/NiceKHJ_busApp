@@ -49,6 +49,14 @@ export const presets: Record<Mode, StopPick[]> = {
       ],
     },
     {
+      stationId: 206000542,
+      stationName: "삼평교",
+      buses: [
+        { routeName: "1009", getOff: "SK스카이뷰,SK아트리움" },
+        { routeName: "9100", getOff: "국세청삼거리.아주편한병원" },
+      ],
+    },
+    {
       stationId: 226000038,
       stationName: "의왕톨게이트",
       buses: [
